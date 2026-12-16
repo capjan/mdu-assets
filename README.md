@@ -7,7 +7,7 @@ Documentation: **<https://capjan.github.io/mdu-assets/>**
 ## Quick start
 
 ```sh
-docker run --rm -p 127.0.0.1:8080:8080 \
+docker run --rm -v mdu-assets-data:/data -p 127.0.0.1:8080:8080 \
   -e MDU_ASSETS_UIBASEURL=http://127.0.0.1:8080 \
   -e MDU_ASSETS_PUBLICBASEURL=http://localhost:8080 \
   -e MDU_ASSETS_ALLOWHTTP=true \
@@ -16,7 +16,7 @@ docker run --rm -p 127.0.0.1:8080:8080 \
   capjan/mdu-assets
 ```
 
-Open `http://127.0.0.1:8080/`, sign in, and paste a screenshot. For a real installation with HTTPS, see [Installation](Docs/Installation/README.md).
+Open `http://127.0.0.1:8080/`, sign in, and paste a screenshot. The named volume `mdu-assets-data` keeps uploads and application data when the container stops. Reuse it on the next run. The example uses a public test password and local-only links. For a real installation with HTTPS, see [Installation](Docs/Installation/README.md).
 
 ## Why
 
